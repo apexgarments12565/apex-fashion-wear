@@ -281,8 +281,11 @@ function renderJobs(dept = "ALL") {
           <p><strong>পদ:</strong> ${job.vacancies} | <strong>ফি:</strong> ${job.fee} টাকা</p>
           <p><strong>বেতন:</strong> ${job.salary}</p>
           <p><strong>এলাকা:</strong> ${job.location}</p>
-          <button type="button" class="btn-select" onclick="selectJob('${job.title}', ${job.fee}, ${job.expRequired}); document.getElementById('applySection').scrollIntoView({behavior:'smooth'})">এই পদে আবেদন করুন</button>
-        
+          const sec = document.getElementById("applySection");
+if (sec) {
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
         `;
         jobListEl.appendChild(card);
       });
