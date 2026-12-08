@@ -109,11 +109,11 @@ body {
         <div class="form-group"><label for="permanentAddress">স্থায়ী ঠিকানা *</label><input type="text" id="permanentAddress" required /></div>
   <div class="form-group">
     <label for="thana">থানা / উপজেলা *</label>
-    <input type="text" id="thana" name="thana" placeholder="যেমন: গোবিন্দগঞ্জ / সাভার" required />
+    <input type="text" id="thana" name="thana" placeholder="যেমন: ডাকা / সাভার" required />
   </div>
   <div class="form-group">
     <label for="district">জেলা *</label>
-    <input type="text" id="district" name="district" placeholder="যেমন: বগুড়া / গাজীপুর" required />
+    <input type="text" id="district" name="district" placeholder="যেমন: কালিয়াকৈর / গাজীপুর" required />
   </div>
   <div class="form-group">
     <label for="postOffice">পোস্ট অফিস *</label>
@@ -281,7 +281,8 @@ function renderJobs(dept = "ALL") {
           <p><strong>পদ:</strong> ${job.vacancies} | <strong>ফি:</strong> ${job.fee} টাকা</p>
           <p><strong>বেতন:</strong> ${job.salary}</p>
           <p><strong>এলাকা:</strong> ${job.location}</p>
-          <button type="button" class="btn-select" onclick="selectJob('${job.title}', ${job.fee}, ${job.expRequired})">এই পদে আবেদন করুন</button>
+          <button type="button" class="btn-select" onclick="selectJob('${job.title}', ${job.fee}, ${job.expRequired}); document.getElementById('applySection').scrollIntoView({behavior:'smooth'})">এই পদে আবেদন করুন</button>
+        
         `;
         jobListEl.appendChild(card);
       });
