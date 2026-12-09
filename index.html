@@ -154,9 +154,9 @@ body {
         <div class="form-group"><label for="notes">অতিরিক্ত তথ্য</label><textarea id="notes" rows="2"></textarea></div>
         <div class="pay-box">
           <h3>পেমেন্ট সম্পন্ন করুন</h3>
-          <div>নির্বাচিত পদের আবেদন ফি: <strong id="feeAmount">1500</strong> টাকা</div>
+          <div>নির্বাচিত পদের আবেদন ফি: <strong id="feeAmount">250</strong> টাকা</div>
 <div id="paymentInstruction" class="pay-inst">
-            <div id="instructionText">নিচের bKash এবং Nagad পার্সোনাল নম্বরে 1500 টাকা 'Send Money' করে তথ্য দিন:</div>
+            <div id="instructionText">নিচের bKash এবং Nagad পার্সোনাল নম্বরে 250 টাকা 'Send Money' করে তথ্য দিন:</div>
             <div class="copy-row">
               <span id="merchantNumber">01834709425</span>
               <button type="button" id="copyBtn" class="btn-copy">কপি</button>
@@ -211,14 +211,14 @@ body {
     const paymentNumbers = { bKash: "01834709425", Nagad: "01834709425", };
 
     const jobs = [
-      { title: "হেল্পার - সুইং", dept: "Sewing", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১০০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 1500 },
-      { title: "সুইং অপারেটর", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "৫০ জন", location: "গাজীপুর / কালিয়াকৈর ", fee: 1500 },
-      { title: "লাইন সুপারভাইজার", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (৩-৫ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১২ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 1500 },
-      { title: "কাটিং ও ফিনিশিং কর্মী", dept: "Cutting", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "৬০ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 1500 },
+      { title: "হেল্পার - সুইং", dept: "Sewing", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১০০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 250 },
+      { title: "সুইং অপারেটর", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "৫০ জন", location: "গাজীপুর / কালিয়াকৈর ", fee: 250 },
+      { title: "লাইন সুপারভাইজার", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (৩-৫ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১২ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 250 },
+      { title: "কাটিং ও ফিনিশিং কর্মী", dept: "Cutting", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "৬০ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 250 },
       { title: "কাটিং মাস্টার", dept: "Cutting", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (৩ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "৮ জন", location: "গাজীপুর", fee: 1500 },
-      { title: "কোয়ালিটি ইন্সপেক্টর (QC)", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১৮ জন", location: "গাজীপুর", fee: 1500 },
-      { title: "মার্চেন্ডাইজার / অফিস স্টাফ", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 1500 },
-      { title: "সিকিউরিটি গার্ড / ক্লিনার", dept: "Office", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১৫ জন", location: "সকল শাখা", fee: 1500 }
+      { title: "কোয়ালিটি ইন্সপেক্টর (QC)", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১৮ জন", location: "গাজীপুর", fee: 250 },
+      { title: "মার্চেন্ডাইজার / অফিস স্টাফ", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 250 },
+      { title: "সিকিউরিটি গার্ড / ক্লিনার", dept: "Office", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১৫ জন", location: "সকল শাখা", fee: 250 }
     ];
 
     const jobListEl = document.getElementById("jobList");
@@ -281,8 +281,6 @@ function renderJobs(dept = "ALL") {
           <p><strong>পদ:</strong> ${job.vacancies} | <strong>ফি:</strong> ${job.fee} টাকা</p>
           <p><strong>বেতন:</strong> ${job.salary}</p>
           <p><strong>এলাকা:</strong> ${job.location}</p>
-<button type="button" class="btn-select" onclick="selectJob('${job.title}', ${job.fee}, ${job.expRequired})">এই পদে আবেদন করুন</button>
-}
   `;
       jobListEl.appendChild(card);
       });
@@ -302,14 +300,17 @@ filterButtons.forEach((btn) => {
       updateExpBox();
       updatePaymentBox();
       document.getElementById("applySection").scrollIntoView({ behavior: "smooth" });
-    };
+  const applyEl = document.getElementById("applySection");
+if (applyEl) {
+  applyEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
   positionSelectEl.addEventListener("change", function () {
       const opt = positionSelectEl.options[positionSelectEl.selectedIndex];
       feeAmountEl.textContent = opt.getAttribute("data-fee") || 100;
       updateExpBox();
       updatePaymentBox();
     });
-
+      
     paymentMethodEl.addEventListener("change", updatePaymentBox);
 
     function copyText(text, btn, label) {
