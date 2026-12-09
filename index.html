@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড — নিয়োগ ও আবেদন পোর্টাল</title>
+  <title>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড — প্রিমিয়াম নিয়োগ ও আবেদন পোর্টাল</title>
   <style>
     :root {
-      --primary: #0b2545;
-      --primary-light: #134074;
-      --accent: #0f766e;
-      --bg: #f4f6f9;
+      --navy-950: #061326;
+      --navy-900: #0b2545;
+      --navy-800: #134074;
+      --teal-600: #0f766e;
+      --teal-500: #14b8a6;
+      --surface: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --req-bg: #fee2e2;
-      --req-text: #b91c1c;
-      --opt-bg: #dcfce7;
-      --opt-text: #15803d;
+      --ink-900: #0f172a;
+      --ink-700: #334155;
+      --ink-500: #64748b;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --req-bg: #fef2f2;
+      --req-ink: #b91c1c;
+      --opt-bg: #f0fdf4;
+      --opt-ink: #15803d;
+      --shadow-sm: 0 4px 14px rgba(6, 19, 38, 0.06);
+      --shadow-md: 0 12px 30px rgba(6, 19, 38, 0.12);
     }
 
     * {
@@ -32,123 +38,214 @@
 
     body {
       font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink-900);
+      line-height: 1.65;
+      background-color: var(--surface);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(19, 64, 116, 0.10), transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 55%, #e6ecf5 100%);
+      min-height: 100vh;
+    }
+
+    .topbar-strip {
+      background: var(--navy-950);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      background:
+        radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.25), transparent 45%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
       color: #ffffff;
-      padding: 24px 16px 28px;
+      padding: 26px 16px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
     }
 
     .hero-inner {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .brand-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
-      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
     }
 
     .logo-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       background: #ffffff;
       padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
       flex-shrink: 0;
     }
 
     .brand-title-wrap .company-bn {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
-      color: #f8fafc;
+      color: #ffffff;
+      line-height: 1.25;
     }
 
     .brand-title-wrap .company-en {
-      font-size: 0.82rem;
-      color: #bae6fd;
+      font-size: 0.78rem;
+      color: #99f6e4;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-meta {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      background: rgba(15, 118, 110, 0.35);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     .hero-banner-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
     }
 
     .hero-text h1 {
-      font-size: 1.55rem;
+      font-size: 1.62rem;
       line-height: 1.3;
       margin-bottom: 8px;
+      color: #ffffff;
     }
 
     .hero-text p {
       font-size: 0.95rem;
-      opacity: 0.94;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .factory-art {
-      background: #e0f2fe;
-      border-radius: 12px;
+      background: #dbeafe;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
     }
 
     .factory-art svg {
       width: 100%;
-      height: 132px;
+      height: 165px;
       display: block;
     }
 
     .whatsapp-slot {
-      max-width: 820px;
-      margin: 14px auto 0;
+      max-width: 880px;
+      margin: 16px auto 0;
       padding: 0 14px;
     }
 
     .whatsapp-box {
-      background: #ffffff;
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed #64748b;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: var(--ink-700);
       text-align: center;
+      box-shadow: var(--shadow-sm);
     }
-
-    .container {
-      max-width: 820px;
-      margin: 18px auto 48px;
+        .container {
+      max-width: 880px;
+      margin: 18px auto 52px;
       padding: 0 14px;
     }
 
     .section-card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 20px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line-soft);
     }
 
     #applySection {
@@ -156,54 +253,83 @@
     }
 
     .section-title {
-      font-size: 1.3rem;
-      color: var(--primary);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
+      font-size: 1.32rem;
+      color: var(--navy-900);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .sub-header {
-      background: #e0f2fe;
+      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
       color: #0369a1;
       border-left: 4px solid #0284c7;
-      padding: 8px 12px;
+      padding: 9px 14px;
       font-weight: 700;
-      border-radius: 6px;
-      margin: 18px 0 14px;
+      border-radius: 8px;
+      margin: 22px 0 14px;
     }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .filter-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      padding: 6px 14px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink-700);
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
+    .filter-btn:hover {
+      border-color: var(--navy-800);
+      color: var(--navy-900);
+    }
+
     .filter-btn.active {
-      background: #1d4ed8;
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-600));
       color: #ffffff;
-      border-color: #1d4ed8;
+      border-color: transparent;
       font-weight: 600;
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
     }
 
     .job-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
-      background: #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #94a3b8;
     }
 
     .job-card-top {
@@ -219,13 +345,14 @@
     }
 
     .job-thumb {
-      width: 92px;
-      height: 76px;
-      border-radius: 10px;
+      width: 112px;
+      height: 88px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--line-soft);
       background: #f8fafc;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
     .job-thumb svg {
@@ -237,54 +364,61 @@
     .tag {
       display: inline-block;
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 2px 10px;
+      font-weight: 700;
+      padding: 3px 11px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
     .tag.req {
       background: var(--req-bg);
-      color: var(--req-text);
+      color: var(--req-ink);
+      border: 1px solid #fecaca;
     }
 
     .tag.opt {
       background: var(--opt-bg);
-      color: var(--opt-text);
+      color: var(--opt-ink);
+      border: 1px solid #bbf7d0;
     }
 
     .job-card h3 {
       font-size: 1.2rem;
       margin-bottom: 6px;
-      color: #0f172a;
+      color: var(--ink-900);
     }
 
     .job-card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 4px;
-      color: #334155;
+      color: var(--ink-700);
     }
 
     .btn-select {
-      margin-top: 12px;
+      margin-top: 14px;
       width: 100%;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
       color: #ffffff;
       border: none;
       padding: 12px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow: 0 6px 14px rgba(11, 37, 69, 0.18);
     }
 
     .btn-select:hover {
-      background: var(--primary-light);
+      filter: brightness(1.08);
+    }
+
+    .btn-select:active {
+      transform: scale(0.99);
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .form-group label {
@@ -292,32 +426,66 @@
       font-weight: 600;
       margin-bottom: 6px;
       font-size: 0.95rem;
+      color: var(--ink-900);
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
       font-size: 0.98rem;
       font-family: inherit;
       background: #ffffff;
-      color: var(--text);
+      color: var(--ink-900);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input[type="file"] {
+      padding: 9px 11px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    .file-note {
+      font-size: 0.82rem;
+      color: var(--ink-500);
+      margin-top: 4px;
+    }
+
+    .file-preview {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--teal-600);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .file-preview img {
+      display: block;
+      max-width: 165px;
+      max-height: 120px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--primary-light);
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
     }
 
     .exp-banner {
       display: none;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
       margin-bottom: 14px;
       font-size: 0.92rem;
       font-weight: 600;
@@ -325,19 +493,21 @@
 
     .exp-banner.req {
       background: var(--req-bg);
-      color: var(--req-text);
+      color: var(--req-ink);
+      border: 1px solid #fecaca;
     }
 
     .exp-banner.opt {
       background: var(--opt-bg);
-      color: var(--opt-text);
+      color: var(--opt-ink);
+      border: 1px solid #bbf7d0;
     }
 
     .fee-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
       margin: 16px 0;
     }
 
@@ -345,8 +515,8 @@
       display: none;
       background: #f0fdf4;
       border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 15px;
       margin-top: 12px;
     }
 
@@ -357,44 +527,49 @@
       gap: 10px;
       background: #ffffff;
       border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 9px 13px;
       margin-top: 8px;
     }
 
     .btn-copy,
     .btn-submit {
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
     }
 
     .btn-copy {
-      background: var(--accent);
+      background: var(--teal-600);
       color: #ffffff;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-size: 0.88rem;
+    }
+
+    .btn-copy:hover {
+      background: #115e59;
     }
 
     .btn-submit {
       width: 100%;
-      background: #15803d;
+      background: linear-gradient(135deg, #15803d, #0f766e);
       color: #ffffff;
-      padding: 13px 16px;
-      font-size: 1.05rem;
-      margin-top: 12px;
+      padding: 14px 18px;
+      font-size: 1.06rem;
+      margin-top: 14px;
+      box-shadow: 0 8px 18px rgba(21, 128, 61, 0.22);
     }
 
     .btn-submit:hover {
-      background: #166534;
+      filter: brightness(1.06);
     }
 
     .success-msg {
       display: none;
       margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
+      padding: 15px;
+      border-radius: 12px;
       background: #dcfce7;
       color: #14532d;
       font-weight: 600;
@@ -404,11 +579,11 @@
     .site-footer {
       text-align: center;
       font-size: 0.88rem;
-      color: var(--muted);
-      padding-bottom: 12px;
+      color: var(--ink-500);
+      padding: 10px 0 16px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .hero-banner-grid {
         grid-template-columns: 1fr;
       }
@@ -419,59 +594,95 @@
 
       .job-thumb {
         width: 100%;
-        height: 110px;
+        height: 115px;
       }
     }
   </style>
 </head>
 <body>
 
+  <div class="topbar-strip">
+    <div class="topbar-inner">
+      <span>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড — কালিয়াকৈর, গাজীপুর</span>
+      <span class="topbar-pill">আবেদন ফি: ৳250 • bKash / Nagad</span>
+    </div>
+  </div>
+
   <header class="hero">
     <div class="hero-inner">
       <div class="brand-bar">
-        <div class="logo-badge" aria-label="Apex Fashion Wear Limited Logo">
-          <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="apexLogoGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0b2545" />
-                <stop offset="100%" stop-color="#0f766e" />
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="29" fill="url(#apexLogoGrad)" />
-            <path d="M32 13 L47 45 H40.5 L37.3 37.5 H26.7 L23.5 45 H17 L32 13 Z M32 23.5 L28.8 32 H35.2 L32 23.5 Z" fill="#ffffff" />
-            <path d="M16 49 Q32 55 48 49" stroke="#5eead4" stroke-width="2.6" fill="none" stroke-linecap="round" />
-          </svg>
+        <div class="brand-left">
+          <div class="logo-badge" aria-label="Apex Fashion Wear Limited Logo">
+            <svg viewBox="0 0 64 64" width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="apexLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b2545" />
+                  <stop offset="100%" stop-color="#0f766e" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="29" fill="url(#apexLogoGrad)" />
+              <path d="M32 13 L47 45 H40.5 L37.3 37.5 H26.7 L23.5 45 H17 L32 13 Z M32 23.5 L28.8 32 H35.2 L32 23.5 Z" fill="#ffffff" />
+              <path d="M16 49 Q32 55 48 49" stroke="#5eead4" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-title-wrap">
+            <div class="company-bn">অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</div>
+            <div class="company-en">APEX FASHION WEAR LIMITED • KALIAKAIR, GAZIPUR</div>
+          </div>
         </div>
-        <div class="brand-title-wrap">
-          <div class="company-bn">অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</div>
-          <div class="company-en">APEX FASHION WEAR LIMITED • GARMENTS INDUSTRY</div>
-        </div>
+        <div class="brand-meta">গার্মেন্টস প্রোডাকশন ও নিয়োগ পোর্টাল</div>
       </div>
 
       <div class="hero-banner-grid">
         <div class="hero-text">
           <h1>গার্মেন্টস নিয়োগ ও আবেদন পোর্টাল</h1>
-          <p>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড-এ দক্ষ ও আগ্রহী প্রার্থীদের জন্য সকল তথ্য, ডকুমেন্ট ও ৳250 আবেদন ফি দিয়ে সহজেই আবেদন করুন।</p>
+          <p>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড (কালিয়াকৈর, গাজীপুর)-এ কাটিং, সুইং, ফিনিশিং ও অফিস সেকশনের হেল্পার এবং অপারেটর পদে ৳250 আবেদন ফি দিয়ে আবেদন করুন।</p>
+          <div class="hero-highlights">
+            <span class="hero-chip">কালিয়াকৈর, গাজীপুর</span>
+            <span class="hero-chip">হেল্পার ও অপারেটর</span>
+            <span class="hero-chip">ডকুমেন্ট ও পেমেন্ট প্রুফ</span>
+          </div>
         </div>
 
-        <div class="factory-art" aria-label="গার্মেন্টস শিল্পের দৃশ্য">
-          <svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg">
-            <rect width="280" height="132" fill="#e0f2fe" />
-            <circle cx="236" cy="28" r="14" fill="#fde047" />
-            <path d="M25 96 V54 L65 70 V54 L105 70 V54 L145 70 V96 Z" fill="#1e3a8a" />
-            <rect x="38" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
-            <rect x="64" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
-            <rect x="90" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
-            <rect x="116" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
-            <rect x="164" y="42" width="88" height="54" rx="6" fill="#0f766e" />
-            <path d="M188 58 H228 L238 72 V84 H178 V72 Z" fill="#ffffff" />
-            <circle cx="192" cy="84" r="7" fill="#0f172a" />
-            <circle cx="224" cy="84" r="7" fill="#0f172a" />
-            <rect x="0" y="96" width="280" height="36" fill="#0f172a" />
-            <line x1="16" y1="114" x2="52" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
-            <line x1="76" y1="114" x2="112" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
-            <line x1="136" y1="114" x2="172" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
-            <line x1="196" y1="114" x2="232" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
+        <div class="factory-art" aria-label="গার্মেন্টস ফ্যাক্টরি ও প্রোডাকশন লাইনের দৃশ্য">
+          <svg viewBox="0 0 320 165" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" />
+                <stop offset="100%" stop-color="#eff6ff" />
+              </linearGradient>
+              <linearGradient id="buildingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <rect width="320" height="165" fill="url(#skyGrad)" />
+            <circle cx="272" cy="34" r="16" fill="#fde047" />
+            <circle cx="272" cy="34" r="22" fill="#fde047" opacity="0.28" />
+            <path d="M18 118 V62 L58 80 V62 L98 80 V62 L138 80 V118 Z" fill="url(#buildingGrad)" />
+            <rect x="138" y="68" width="46" height="50" fill="#1e293b" />
+            <rect x="150" y="42" width="10" height="26" rx="2" fill="#475569" />
+            <circle cx="155" cy="33" r="5" fill="#cbd5e1" opacity="0.7" />
+            <circle cx="161" cy="24" r="7" fill="#cbd5e1" opacity="0.5" />
+            <rect x="30" y="88" width="16" height="12" rx="2" fill="#7dd3fc" />
+            <rect x="54" y="88" width="16" height="12" rx="2" fill="#7dd3fc" />
+            <rect x="78" y="88" width="16" height="12" rx="2" fill="#7dd3fc" />
+            <rect x="102" y="88" width="16" height="12" rx="2" fill="#7dd3fc" />
+            <rect x="148" y="82" width="11" height="12" rx="2" fill="#fde68a" />
+            <rect x="165" y="82" width="11" height="12" rx="2" fill="#fde68a" />
+            <rect x="196" y="62" width="96" height="56" rx="6" fill="#0f766e" />
+            <rect x="204" y="70" width="80" height="32" rx="4" fill="#115e59" />
+            <path d="M224 77 H256 L264 87 V96 H224 Z" fill="#ffffff" />
+            <circle cx="216" cy="118" r="9" fill="#0f172a" />
+            <circle cx="216" cy="118" r="4" fill="#cbd5e1" />
+            <circle cx="272" cy="118" r="9" fill="#0f172a" />
+            <circle cx="272" cy="118" r="4" fill="#cbd5e1" />
+            <rect x="0" y="118" width="320" height="47" fill="#0f172a" />
+            <rect x="0" y="118" width="320" height="4" fill="#14b8a6" />
+            <line x1="18" y1="142" x2="58" y2="142" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" />
+            <line x1="88" y1="142" x2="128" y2="142" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" />
+            <line x1="158" y1="142" x2="198" y2="142" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" />
+            <line x1="228" y1="142" x2="268" y2="142" stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10" />
           </svg>
         </div>
       </div>
@@ -483,15 +694,18 @@
       হোয়াটসঅ্যাপ সাপোর্ট সেকশন (নম্বর পরে যুক্ত করা হবে)
     </div>
   </div>
-
-  <main class="container">
-        <section class="section-card" id="jobsSection">
-      <h2 class="section-title">চলমান নিয়োগসমূহ — অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</h2>
+               <main class="container">
+    <section class="section-card" id="jobsSection">
+      <h2 class="section-title">
+        <span>চলমান নিয়োগসমূহ — অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</span>
+        <span class="section-badge">কালিয়াকৈর, গাজীপুর</span>
+      </h2>
 
       <div class="filter-bar">
         <button type="button" class="filter-btn active" data-dept="ALL">সব পদ</button>
-        <button type="button" class="filter-btn" data-dept="SEWING">সুইং</button>
-        <button type="button" class="filter-btn" data-dept="CUTTING">কাটিং ও ফিনিশিং</button>
+        <button type="button" class="filter-btn" data-dept="CUTTING">কাটিং সেকশন</button>
+        <button type="button" class="filter-btn" data-dept="SEWING">সুইং সেকশন</button>
+        <button type="button" class="filter-btn" data-dept="FINISHING">ফিনিশিং সেকশন</button>
         <button type="button" class="filter-btn" data-dept="OFFICE">অফিস ও অন্যান্য</button>
       </div>
 
@@ -499,7 +713,10 @@
     </section>
 
     <section class="section-card" id="applySection">
-      <h2 class="section-title">আবেদন ফর্ম</h2>
+      <h2 class="section-title">
+        <span>আবেদন ফর্ম</span>
+        <span class="section-badge">ফি: ৳250</span>
+      </h2>
 
       <form id="applicationForm">
         <div class="sub-header">১. ব্যক্তিগত তথ্য</div>
@@ -508,12 +725,14 @@
           <label for="positionSelect">আবেদনকৃত পদ *</label>
           <select id="positionSelect" required>
             <option value="" data-fee="250">-- পদ নির্বাচন করুন --</option>
-            <option value="হেল্পার - সুইং" data-fee="250">হেল্পার - সুইং (ফি: ৳250)</option>
-            <option value="সুইং অপারেটর" data-fee="250">সুইং অপারেটর (ফি: ৳250)</option>
-            <option value="লাইন সুপারভাইজার" data-fee="250">লাইন সুপারভাইজার (ফি: ৳250)</option>
-            <option value="কাটিং ও ফিনিশিং হেল্পার" data-fee="250">কাটিং ও ফিনিশিং হেল্পার (ফি: ৳250)</option>
-            <option value="মার্চেন্ডাইজার / অফিস স্টাফ" data-fee="250">মার্চেন্ডাইজার / অফিস স্টাফ (ফি: ৳250)</option>
-            <option value="সিকিউরিটি গার্ড / ক্লিনার" data-fee="250">সিকিউরিটি গার্ড / ক্লিনার (ফি: ৳250)</option>
+            <option value="কাটিং হেল্পার" data-fee="250">কাটিং হেল্পার (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="কাটিং অপারেটর" data-fee="250">কাটিং অপারেটর (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="সুইং হেল্পার" data-fee="250">সুইং হেল্পার (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="সুইং অপারেটর" data-fee="250">সুইং অপারেটর (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="ফিনিশিং হেল্পার" data-fee="250">ফিনিশিং হেল্পার (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="ফিনিশিং অপারেটর" data-fee="250">ফিনিশিং অপারেটর (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="অফিস হেল্পার" data-fee="250">অফিস হেল্পার (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
+            <option value="মেশিন / ইউটিলিটি অপারেটর" data-fee="250">মেশিন / ইউটিলিটি অপারেটর (ফি: ৳250 — কালিয়াকৈর, গাজীপুর)</option>
           </select>
         </div>
 
@@ -597,6 +816,38 @@
           <input type="text" id="thanaUpazila" placeholder="থানা বা উপজেলার নাম লিখুন" required />
         </div>
 
+        <div class="sub-header">২. প্রয়োজনীয় ডকুমেন্ট ও ছবি</div>
+
+        <div class="form-group">
+          <label for="applicantPhoto">আবেদনকারীর এক কপি ছবি *</label>
+          <input type="file" id="applicantPhoto" accept="image/*" required />
+          <div class="file-note">পাসপোর্ট বা স্পষ্ট ছবি (JPG, PNG) যুক্ত করুন</div>
+          <div id="previewPhoto" class="file-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="idDocument">আইডি কার্ড / জন্মনিবন্ধন সনদের কপি *</label>
+          <input type="file" id="idDocument" accept="image/*,.pdf" required />
+          <div class="file-note">জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন সনদের স্পষ্ট ছবি বা PDF</div>
+          <div id="previewIdDoc" class="file-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="chairmanCertificate">চেয়ারম্যান সার্টিফিকেট *</label>
+          <input type="file" id="chairmanCertificate" accept="image/*,.pdf" required />
+          <div class="file-note">ইউনিয়ন/পৌরসভার চেয়ারম্যান সার্টিফিকেটের ছবি বা PDF</div>
+          <div id="previewChairman" class="file-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="educationCertificate">শিক্ষাগত যোগ্যতার সার্টিফিকেট / মার্কশিট *</label>
+          <input type="file" id="educationCertificate" accept="image/*,.pdf" required />
+          <div class="file-note">সর্বশেষ শিক্ষাগত যোগ্যতার সনদ বা কপির ছবি/PDF</div>
+          <div id="previewEduDoc" class="file-preview"></div>
+        </div>
+
+        <div class="sub-header">৩. পেমেন্ট ও পেমেন্ট প্রুফ</div>
+
         <div class="fee-box">
           <p><strong>নির্ধারিত আবেদন ফি:</strong> ৳<span id="feeAmount">250</span></p>
 
@@ -614,9 +865,15 @@
               <strong id="merchantNumber">01834709425</strong>
               <button type="button" id="copyBtn" class="btn-copy">কপি</button>
             </div>
-            <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="form-group" style="margin-top: 12px; margin-bottom: 12px;">
               <label for="trxId">ট্রানজেকশন আইডি (TrxID) / প্রেরক নম্বর *</label>
               <input type="text" id="trxId" placeholder="পেমেন্টের TrxID বা নম্বর লিখুন" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="paymentProof">পেমেন্ট প্রুফের স্ক্রিনশট *</label>
+              <input type="file" id="paymentProof" accept="image/*" required />
+              <div class="file-note">৳250 Send Money সফল হওয়ার স্ক্রিনশট যুক্ত করুন</div>
+              <div id="previewPaymentProof" class="file-preview"></div>
             </div>
           </div>
         </div>
@@ -628,22 +885,45 @@
     </section>
 
     <footer class="site-footer">
-      © অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড (Apex Fashion Wear Limited) — সর্বস্বত্ব সংরক্ষিত
+      © অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড (Apex Fashion Wear Limited), কালিয়াকৈর, গাজীপুর — সর্বস্বত্ব সংরক্ষিত
     </footer>
   </main>
 
   <script>
     const FIXED_FEE = 250;
     const PAYMENT_NUMBER = "01834709425";
+    const JOB_LOCATION = "কালিয়াকৈর, গাজীপুর";
 
     const jobs = [
       {
-        title: "হেল্পার - সুইং",
+        title: "কাটিং হেল্পার",
+        dept: "CUTTING",
+        vacancies: "৩০ জন",
+        fee: FIXED_FEE,
+        salary: "মজুরি কাঠামো অনুযায়ী",
+        location: JOB_LOCATION,
+        expRequired: false,
+        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
+        artType: "cutting"
+      },
+      {
+        title: "কাটিং অপারেটর",
+        dept: "CUTTING",
+        vacancies: "১৫ জন",
+        fee: FIXED_FEE,
+        salary: "আলোচনা সাপেক্ষে",
+        location: JOB_LOCATION,
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
+        artType: "cutting"
+      },
+      {
+        title: "সুইং হেল্পার",
         dept: "SEWING",
         vacancies: "১০০ জন",
         fee: FIXED_FEE,
         salary: "মজুরি কাঠামো অনুযায়ী",
-        location: "গাজীপুর / কালিয়াকৈর",
+        location: JOB_LOCATION,
         expRequired: false,
         expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
         artType: "sewing"
@@ -651,88 +931,103 @@
       {
         title: "সুইং অপারেটর",
         dept: "SEWING",
-        vacancies: "৫০ জন",
+        vacancies: "৬০ জন",
         fee: FIXED_FEE,
         salary: "আলোচনা সাপেক্ষে",
-        location: "গাজীপুর / কালিয়াকৈর",
+        location: JOB_LOCATION,
         expRequired: true,
         expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
         artType: "sewing"
       },
       {
-        title: "লাইন সুপারভাইজার",
-        dept: "SEWING",
-        vacancies: "১২ জন",
-        fee: FIXED_FEE,
-        salary: "আলোচনা সাপেক্ষে",
-        location: "গাজীপুর / কালিয়াকৈর",
-        expRequired: true,
-        expText: "অভিজ্ঞতা আবশ্যক (৩-৫ বছর)",
-        artType: "line"
-      },
-      {
-        title: "কাটিং ও ফিনিশিং হেল্পার",
-        dept: "CUTTING",
-        vacancies: "৪০ জন",
+        title: "ফিনিশিং হেল্পার",
+        dept: "FINISHING",
+        vacancies: "৪৫ জন",
         fee: FIXED_FEE,
         salary: "মজুরি কাঠামো অনুযায়ী",
-        location: "গাজীপুর / কালিয়াকৈর",
+        location: JOB_LOCATION,
         expRequired: false,
         expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
-        artType: "cutting"
+        artType: "finishing"
       },
       {
-        title: "মার্চেন্ডাইজার / অফিস স্টাফ",
+        title: "ফিনিশিং অপারেটর",
+        dept: "FINISHING",
+        vacancies: "২৫ জন",
+        fee: FIXED_FEE,
+        salary: "আলোচনা সাপেক্ষে",
+        location: JOB_LOCATION,
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
+        artType: "finishing"
+      },
+      {
+        title: "অফিস হেল্পার",
         dept: "OFFICE",
         vacancies: "১০ জন",
         fee: FIXED_FEE,
-        salary: "আলোচনা সাপেক্ষে",
-        location: "গাজীপুর / কালিয়াকৈর",
-        expRequired: true,
-        expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
+        salary: "মজুরি কাঠামো অনুযায়ী",
+        location: JOB_LOCATION,
+        expRequired: false,
+        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
         artType: "office"
       },
       {
-        title: "সিকিউরিটি গার্ড / ক্লিনার",
+        title: "মেশিন / ইউটিলিটি অপারেটর",
         dept: "OFFICE",
-        vacancies: "১৫ জন",
+        vacancies: "১২ জন",
         fee: FIXED_FEE,
-        salary: "মজুরি কাঠামো অনুযায়ী",
-        location: "সকল শাখা",
-        expRequired: false,
-        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
+        salary: "আলোচনা সাপেক্ষে",
+        location: JOB_LOCATION,
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (১-৩ বছর)",
         artType: "security"
       }
     ];
 
     function getJobSvg(artType) {
       if (artType === "cutting") {
-        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="80" fill="#fef3c7" />
-          <polygon points="18,58 48,22 82,22 52,58" fill="#d97706" />
-          <line x1="22" y1="64" x2="78" y2="64" stroke="#92400e" stroke-width="3" stroke-dasharray="5 4" />
+        return `<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="92" fill="#fef3c7" />
+          <rect x="14" y="54" width="92" height="22" rx="4" fill="#fde68a" />
+          <polygon points="24,52 56,22 96,22 64,52" fill="#d97706" />
+          <circle cx="34" cy="66" r="6" fill="#78350f" />
+          <circle cx="88" cy="66" r="6" fill="#78350f" />
+          <line x1="20" y1="66" x2="100" y2="66" stroke="#92400e" stroke-width="2.5" stroke-dasharray="6 4" />
+        </svg>`;
+      }
+      if (artType === "finishing") {
+        return `<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="92" fill="#fae8ff" />
+          <path d="M36 56 L48 26 H82 L90 56 Z" fill="#a21caf" />
+          <rect x="46" y="18" width="22" height="8" rx="3" fill="#701a75" />
+          <rect x="24" y="56" width="72" height="10" rx="4" fill="#4a044e" />
+          <circle cx="62" cy="41" r="5" fill="#f5d0fe" />
         </svg>`;
       }
       if (artType === "office") {
-        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="80" fill="#e0e7ff" />
-          <rect x="24" y="20" width="52" height="34" rx="4" fill="#1d4ed8" />
-          <rect x="30" y="26" width="40" height="22" rx="2" fill="#bfdbfe" />
-          <rect x="44" y="54" width="12" height="6" fill="#334155" />
-          <rect x="34" y="60" width="32" height="4" rx="2" fill="#334155" />
+        return `<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="92" fill="#e0e7ff" />
+          <rect x="28" y="18" width="64" height="42" rx="5" fill="#1d4ed8" />
+          <rect x="34" y="24" width="52" height="30" rx="3" fill="#dbeafe" />
+          <rect x="42" y="31" width="24" height="4" rx="2" fill="#1e40af" />
+          <rect x="42" y="39" width="36" height="4" rx="2" fill="#60a5fa" />
+          <rect x="52" y="60" width="16" height="7" fill="#334155" />
+          <rect x="38" y="67" width="44" height="5" rx="2.5" fill="#0f172a" />
         </svg>`;
       }
       if (artType === "security") {
-        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="80" fill="#dcfce7" />
-          <path d="M50 16 L74 26 V44 C74 58 63 66 50 70 C37 66 26 58 26 44 V26 Z" fill="#15803d" />
-          <path d="M41 43 L47 49 L60 35" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        return `<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="92" fill="#dcfce7" />
+          <path d="M60 16 L88 28 V50 C88 66 75 75 60 80 C45 75 32 66 32 50 V28 Z" fill="#15803d" />
+          <path d="M49 48 L56 55 L72 39" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
         </svg>`;
       }
-      return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
-        <rect width="100" height="80" fill="#e0f2fe" />
-        <path d="M36 22 H64 L74 34 L65 41 L59 35 V62 H41 V35 L35 41 L26 34 Z" fill="#0284c7" />
-        <circle cx="50" cy="48" r="5" fill="#ffffff" />
+      return `<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="92" fill="#e0f2fe" />
+        <path d="M44 22 H76 L88 36 L77 45 L70 38 V70 H50 V38 L43 45 L32 36 Z" fill="#0284c7" />
+        <circle cx="60" cy="53" r="6" fill="#e0f2fe" />
+        <line x1="36" y1="74" x2="84" y2="74" stroke="#0369a1" stroke-width="2.5" stroke-dasharray="5 4" />
       </svg>`;
     }
 
@@ -750,6 +1045,37 @@
     const applicationFormEl = document.getElementById("applicationForm");
     const successMsgEl = document.getElementById("successMsg");
 
+    const fileBindings = [
+      { inputId: "applicantPhoto", previewId: "previewPhoto" },
+      { inputId: "idDocument", previewId: "previewIdDoc" },
+      { inputId: "chairmanCertificate", previewId: "previewChairman" },
+      { inputId: "educationCertificate", previewId: "previewEduDoc" },
+      { inputId: "paymentProof", previewId: "previewPaymentProof" }
+    ];
+
+    fileBindings.forEach(({ inputId, previewId }) => {
+      const inputEl = document.getElementById(inputId);
+      const previewEl = document.getElementById(previewId);
+      if (!inputEl || !previewEl) return;
+
+      inputEl.addEventListener("change", function () {
+        previewEl.innerHTML = "";
+        const file = this.files && this.files[0];
+        if (!file) return;
+
+        const nameSpan = document.createElement("div");
+        nameSpan.textContent = `যুক্ত হয়েছে: ${file.name}`;
+        previewEl.appendChild(nameSpan);
+
+        if (file.type && file.type.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          img.alt = file.name;
+          previewEl.appendChild(img);
+        }
+      });
+    });
+
     function updateExpBox(isReq) {
       expReqBoxEl.style.display = "block";
       if (isReq) {
@@ -765,7 +1091,7 @@
       const method = paymentMethodEl.value || "bKash";
       const methodBangla = method === "Nagad" ? "নগদ" : "বিকাশ";
       const fee = feeAmountEl.textContent || FIXED_FEE;
-      instructionTextEl.textContent = `নিচের ${methodBangla} (${method}) পার্সোনাল নম্বরে ৳${fee} টাকা 'Send Money' করে তথ্য দিন:`;
+      instructionTextEl.textContent = `নিচের ${methodBangla} (${method}) পার্সোনাল নম্বরে ৳${fee} টাকা 'Send Money' করে তথ্য ও স্ক্রিনশট দিন:`;
       merchantNumberEl.textContent = PAYMENT_NUMBER;
       paymentInstructionEl.style.display = "block";
     }
@@ -865,8 +1191,13 @@
       e.preventDefault();
       const nameVal = document.getElementById("fullName").value.trim();
       const posVal = positionSelectEl.value || "নির্বাচিত পদ";
+      const attachedCount = fileBindings.filter(({ inputId }) => {
+        const el = document.getElementById(inputId);
+        return el && el.files && el.files.length > 0;
+      }).length;
+
       successMsgEl.style.display = "block";
-      successMsgEl.textContent = `ধন্যবাদ ${nameVal}! অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড-এ "${posVal}" পদের জন্য আপনার আবেদন তথ্য ও পেমেন্ট রেফারেন্স গ্রহণ করা হয়েছে।`;
+      successMsgEl.textContent = `ধন্যবাদ ${nameVal}! অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড (কালিয়াকৈর, গাজীপুর)-এ "${posVal}" পদের জন্য আপনার তথ্য, ${attachedCount}টি ডকুমেন্ট/ছবি ও ৳250 পেমেন্ট প্রুফ গ্রহণ করা হয়েছে।`;
       successMsgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
@@ -874,5 +1205,4 @@
     updatePaymentBox();
   </script>
 </body>
-            </html>
-  
+</html>
