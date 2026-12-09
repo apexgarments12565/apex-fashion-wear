@@ -3,289 +3,815 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>এপেক্স ফ্যাশন ওয়্যার লিমিটেড গার্মেন্টস</title>
+  <title>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড — নিয়োগ ও আবেদন পোর্টাল</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #eef2f7; color: #0f172a; line-height: 1.5; padding-bottom: 30px; }
-    .header { background: #0a2540; color: #fff; padding: 18px; text-align: center; }
-    .container { max-width: 900px; margin: 14px auto; padding: 0 10px; display: grid; gap: 14px; }
-    section { background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; }
-    h2 { color: #0a2540; font-size: 18px; margin-bottom: 8px; }
-    h3.sub { margin: 12px 0 8px; padding: 5px 8px; background: #e0f2fe; border-left: 4px solid #0284c7; font-size: 15px; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .filter-btn { padding: 5px 10px; border: 1px solid #94a3b8; background: #f8fafc; border-radius: 16px; cursor: pointer; font-size: 12px; }
-    .filter-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-    .job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .job-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc; }
-    .tag { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-bottom: 4px; }
-    .req { background: #ffe4e6; color: #be123c; }
-    .opt { background: #dcfce7; color: #15803d; }
-    .btn-select { margin-top: 8px; width: 100%; padding: 7px; background: #0a2540; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .form-group { margin-bottom: 10px; }
-    label { display: block; margin-bottom: 3px; font-weight: bold; font-size: 13px; }
-    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 14px; }
-    .exp-banner { padding: 8px; border-radius: 6px; margin-bottom: 10px; font-weight: bold; font-size: 13px; }
-    .pay-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 12px; margin: 14px 0; }
-    .pay-box h3 { color: #b45309; margin-bottom: 6px; font-size: 16px; }
-    .pay-inst { background: #fff; border: 1px dashed #d97706; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; }
-    .copy-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; background: #f1f5f9; padding: 6px 8px; border-radius: 5px; font-weight: bold; }
-    .btn-copy { background: #0284c7; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-    .pay-list { background: #fff; border: 1px solid #fde68a; border-radius: 6px; padding: 8px; margin-top: 8px; }
-    .pay-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
-    .pay-row:last-child { border-bottom: none; }
-    .btn-submit { width: 100%; padding: 11px; background: #15803d; color: #fff; border: none; border-radius: 7px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .status-msg { margin-top: 8px; font-weight: bold; font-size: 14px; }
-    .app-item { border: 1px solid #cbd5e1; border-left: 4px solid #0d9488; border-radius: 7px; padding: 9px; margin-bottom: 8px; background: #f8fafc; font-size: 13px; }
-.hero-image {
-  display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 12px;
-  margin: 16px 0;
-body {
-  background: #f4f6f8;
-  color: #172b3a;
-}
-.pay-inst {
-  background: linear-gradient(135deg, #fffdf8, #f5eddc);
-  border: 1px solid #c6a45c;
-  border-radius: 14px;
-  box-shadow: 0 5px 16px rgba(120, 88, 20, 0.10);
-}
+    :root {
+      --primary: #0b2545;
+      --primary-light: #134074;
+      --accent: #0f766e;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --req-bg: #fee2e2;
+      --req-text: #b91c1c;
+      --opt-bg: #dcfce7;
+      --opt-text: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 24px 16px 28px;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap .company-bn {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+    }
+
+    .brand-title-wrap .company-en {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-banner-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+      opacity: 0.94;
+    }
+
+    .factory-art {
+      background: #e0f2fe;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .factory-art svg {
+      width: 100%;
+      height: 132px;
+      display: block;
+    }
+
+    .whatsapp-slot {
+      max-width: 820px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .whatsapp-box {
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    #applySection {
+      scroll-margin-top: 16px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sub-header {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-left: 4px solid #0284c7;
+      padding: 8px 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      margin: 18px 0 14px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .job-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .job-card-top {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .job-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .job-thumb {
+      width: 92px;
+      height: 76px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .job-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tag.req {
+      background: var(--req-bg);
+      color: var(--req-text);
+    }
+
+    .tag.opt {
+      background: var(--opt-bg);
+      color: var(--opt-text);
+    }
+
+    .job-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .job-card p {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .btn-select {
+      margin-top: 12px;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-select:hover {
+      background: var(--primary-light);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .exp-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .exp-banner.req {
+      background: var(--req-bg);
+      color: var(--req-text);
+    }
+
+    .exp-banner.opt {
+      background: var(--opt-bg);
+      color: var(--opt-text);
+    }
+
+    .fee-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .payment-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-submit {
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-copy {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #15803d;
+      color: #ffffff;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      margin-top: 12px;
+    }
+
+    .btn-submit:hover {
+      background: #166534;
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+      border: 1px solid #86efac;
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .job-card-top {
+        flex-direction: column-reverse;
+      }
+
+      .job-thumb {
+        width: 100%;
+        height: 110px;
+      }
+    }
   </style>
 </head>
 <body>
-  <img class="hero-image" src="images/garments-banner.jpg" alt="গার্মেন্টস কারখানার কর্মীরা">
-  <header class="header">
-    <h1>এপেক্স ফ্যাশন ওয়্যার লিমিটেড গার্মেন্টস</h1>
-    <p>সকল তথ্য, ডকুমেন্ট ও পেমেন্ট দিয়ে আবেদন করুন</p>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-bar">
+        <div class="logo-badge" aria-label="Apex Fashion Wear Limited Logo">
+          <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="apexLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b2545" />
+                <stop offset="100%" stop-color="#0f766e" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#apexLogoGrad)" />
+            <path d="M32 13 L47 45 H40.5 L37.3 37.5 H26.7 L23.5 45 H17 L32 13 Z M32 23.5 L28.8 32 H35.2 L32 23.5 Z" fill="#ffffff" />
+            <path d="M16 49 Q32 55 48 49" stroke="#5eead4" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <div class="company-bn">অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</div>
+          <div class="company-en">APEX FASHION WEAR LIMITED • GARMENTS INDUSTRY</div>
+        </div>
+      </div>
+
+      <div class="hero-banner-grid">
+        <div class="hero-text">
+          <h1>গার্মেন্টস নিয়োগ ও আবেদন পোর্টাল</h1>
+          <p>অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড-এ দক্ষ ও আগ্রহী প্রার্থীদের জন্য সকল তথ্য, ডকুমেন্ট ও ৳250 আবেদন ফি দিয়ে সহজেই আবেদন করুন।</p>
+        </div>
+
+        <div class="factory-art" aria-label="গার্মেন্টস শিল্পের দৃশ্য">
+          <svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="132" fill="#e0f2fe" />
+            <circle cx="236" cy="28" r="14" fill="#fde047" />
+            <path d="M25 96 V54 L65 70 V54 L105 70 V54 L145 70 V96 Z" fill="#1e3a8a" />
+            <rect x="38" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
+            <rect x="64" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
+            <rect x="90" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
+            <rect x="116" y="76" width="16" height="12" rx="2" fill="#bae6fd" />
+            <rect x="164" y="42" width="88" height="54" rx="6" fill="#0f766e" />
+            <path d="M188 58 H228 L238 72 V84 H178 V72 Z" fill="#ffffff" />
+            <circle cx="192" cy="84" r="7" fill="#0f172a" />
+            <circle cx="224" cy="84" r="7" fill="#0f172a" />
+            <rect x="0" y="96" width="280" height="36" fill="#0f172a" />
+            <line x1="16" y1="114" x2="52" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
+            <line x1="76" y1="114" x2="112" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
+            <line x1="136" y1="114" x2="172" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
+            <line x1="196" y1="114" x2="232" y2="114" stroke="#f8fafc" stroke-width="3" stroke-dasharray="10 8" />
+          </svg>
+        </div>
+      </div>
+    </div>
   </header>
 
+  <div class="whatsapp-slot" id="whatsappSection">
+    <div class="whatsapp-box">
+      হোয়াটসঅ্যাপ সাপোর্ট সেকশন (নম্বর পরে যুক্ত করা হবে)
+    </div>
+  </div>
+
   <main class="container">
-    <section>
-      <h2>চলমান নিয়োগসমূহ</h2>
+        <section class="section-card" id="jobsSection">
+      <h2 class="section-title">চলমান নিয়োগসমূহ — অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড</h2>
+
       <div class="filter-bar">
         <button type="button" class="filter-btn active" data-dept="ALL">সব পদ</button>
-        <button type="button" class="filter-btn" data-dept="Sewing">সুইং</button>
-        <button type="button" class="filter-btn" data-dept="Cutting">কাটিং ও ফিনিশিং</button>
-        <button type="button" class="filter-btn" data-dept="Office">অফিস ও অন্যান্য</button>
+        <button type="button" class="filter-btn" data-dept="SEWING">সুইং</button>
+        <button type="button" class="filter-btn" data-dept="CUTTING">কাটিং ও ফিনিশিং</button>
+        <button type="button" class="filter-btn" data-dept="OFFICE">অফিস ও অন্যান্য</button>
       </div>
-      <div id="jobList" class="job-grid"></div>
+
+      <div id="jobList"></div>
     </section>
 
-    <section id="applySection">
-      <h2>আবেদন ফর্ম</h2>
+    <section class="section-card" id="applySection">
+      <h2 class="section-title">আবেদন ফর্ম</h2>
+
       <form id="applicationForm">
-        <h3 class="sub">১. ব্যক্তিগত তথ্য</h3>
-        <div class="form-group"><label for="fullName">পূর্ণ নাম *</label><input type="text" id="fullName" required /></div>
-        <div class="form-group"><label for="fatherMotherName">পিতা ও মাতার নাম *</label><input type="text" id="fatherMotherName" required /></div>
-        <div class="form-group"><label for="phone">মোবাইল নম্বর *</label><input type="tel" id="phone" placeholder="01XXXXXXXXX" required /></div>
-        <div class="form-group"><label for="guardianPhone">অভিভাবকের নম্বর *</label><input type="tel" id="guardianPhone" placeholder="01XXXXXXXXX" required /></div>
+        <div class="sub-header">১. ব্যক্তিগত তথ্য</div>
+
+        <div class="form-group">
+          <label for="positionSelect">আবেদনকৃত পদ *</label>
+          <select id="positionSelect" required>
+            <option value="" data-fee="250">-- পদ নির্বাচন করুন --</option>
+            <option value="হেল্পার - সুইং" data-fee="250">হেল্পার - সুইং (ফি: ৳250)</option>
+            <option value="সুইং অপারেটর" data-fee="250">সুইং অপারেটর (ফি: ৳250)</option>
+            <option value="লাইন সুপারভাইজার" data-fee="250">লাইন সুপারভাইজার (ফি: ৳250)</option>
+            <option value="কাটিং ও ফিনিশিং হেল্পার" data-fee="250">কাটিং ও ফিনিশিং হেল্পার (ফি: ৳250)</option>
+            <option value="মার্চেন্ডাইজার / অফিস স্টাফ" data-fee="250">মার্চেন্ডাইজার / অফিস স্টাফ (ফি: ৳250)</option>
+            <option value="সিকিউরিটি গার্ড / ক্লিনার" data-fee="250">সিকিউরিটি গার্ড / ক্লিনার (ফি: ৳250)</option>
+          </select>
+        </div>
+
+        <div id="expReqBox" class="exp-banner"></div>
+
+        <div class="form-group">
+          <label for="expStatus">অভিজ্ঞতার অবস্থা *</label>
+          <select id="expStatus" required>
+            <option value="">-- নির্বাচন করুন --</option>
+            <option value="নতুন (Fresher)">নতুন (Fresher)</option>
+            <option value="১-২ বছরের অভিজ্ঞতা">১-২ বছরের অভিজ্ঞতা</option>
+            <option value="৩-৫ বছরের অভিজ্ঞতা">৩-৫ বছরের অভিজ্ঞতা</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">পূর্ণ নাম *</label>
+          <input type="text" id="fullName" placeholder="আপনার পূর্ণ নাম লিখুন" required />
+        </div>
+
+        <div class="form-group">
+          <label for="parentsName">পিতা ও মাতার নাম *</label>
+          <input type="text" id="parentsName" placeholder="পিতা ও মাতার নাম লিখুন" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mobileNumber">মোবাইল নম্বর *</label>
+          <input type="tel" id="mobileNumber" placeholder="01XXXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="guardianNumber">অভিভাবকের নম্বর *</label>
+          <input type="tel" id="guardianNumber" placeholder="01XXXXXXXXX" required />
+        </div>
+
         <div class="form-group">
           <label for="idType">আইডি কার্ডের ধরন *</label>
           <select id="idType" required>
-            <option value="NID">জাতীয় পরিচয়পত্র (NID)</option>
-            <option value="জন্মনিবন্ধন">জন্মনিবন্ধন সনদ</option>
+            <option value="জাতীয় পরিচয়পত্র (NID)">জাতীয় পরিচয়পত্র (NID)</option>
+            <option value="জন্মনিবন্ধন সনদ">জন্মনিবন্ধন সনদ</option>
           </select>
         </div>
-        <div class="form-group"><label for="idNumber">NID / জন্মনিবন্ধন নম্বর *</label><input type="text" id="idNumber" required /></div>
+
+        <div class="form-group">
+          <label for="idNumber">NID / জন্মনিবন্ধন নম্বর *</label>
+          <input type="text" id="idNumber" placeholder="আইডি নম্বর লিখুন" required />
+        </div>
+
         <div class="form-group">
           <label for="gender">লিঙ্গ *</label>
-          <select id="gender" required><option value="">-- নির্বাচন করুন --</option><option value="পুরুষ">পুরুষ</option><option value="মহিলা">মহিলা</option></select>
+          <select id="gender" required>
+            <option value="">-- নির্বাচন করুন --</option>
+            <option value="পুরুষ">পুরুষ</option>
+            <option value="মহিলা">মহিলা</option>
+          </select>
         </div>
+
         <div class="form-group">
           <label for="education">শিক্ষাগত যোগ্যতা *</label>
           <select id="education" required>
             <option value="">-- নির্বাচন করুন --</option>
-            <option value="অষ্টম শ্রেণি / জেএসসি">অষ্টম শ্রেণি / জেএসসি</option>
-            <option value="এসএসসি (SSC)">এসএসসি (SSC)</option>
-            <option value="এইচএসসি (HSC)">এইচএসসি (HSC)</option>
+            <option value="জেএসসি / অষ্টম শ্রেণি পাস">জেএসসি / অষ্টম শ্রেণি পাস</option>
+            <option value="এসএসসি / সমমান">এসএসসি / সমমান</option>
+            <option value="এইচএসসি / সমমান">এইচএসসি / সমমান</option>
             <option value="স্নাতক বা তদূর্ধ্ব">স্নাতক বা তদূর্ধ্ব</option>
           </select>
         </div>
-<div class="form-group"><label for="presentAddress">বর্তমান ঠিকানা *</label><input type="text" id="presentAddress" required /></div>
-        <div class="form-group"><label for="permanentAddress">স্থায়ী ঠিকানা *</label><input type="text" id="permanentAddress" required /></div>
-  <div class="form-group">
-    <label for="thana">থানা / উপজেলা *</label>
-    <input type="text" id="thana" name="thana" placeholder="যেমন: ডাকা / সাভার" required />
-  </div>
-  <div class="form-group">
-    <label for="district">জেলা *</label>
-    <input type="text" id="district" name="district" placeholder="যেমন: কালিয়াকৈর / গাজীপুর" required />
-  </div>
-  <div class="form-group">
-    <label for="postOffice">পোস্ট অফিস *</label>
-    <input type="text" id="postOffice" name="postOffice" placeholder="পোস্ট অফিসের নাম" required />
-  </div>
-  <div class="form-group">
-    <label for="wardNo">ওয়ার্ড নম্বর *</label>
-    <input type="text" id="wardNo" name="wardNo" placeholder="যেমন: ০৫ বা ৫" required />
-  </div>
 
-        <h3 class="sub">২. পদ ও অভিজ্ঞতা</h3>
-        <div class="form-group"><label for="position">আবেদনের পদ *</label><select id="position" required><option value="">-- পদ নির্বাচন করুন --</option></select></div>
-        <div id="expRequirementBox" class="exp-banner" style="display:none;"></div>
         <div class="form-group">
-          <label for="expStatus">অভিজ্ঞতার অবস্থা *</label>
-          <select id="expStatus" required><option value="">-- নির্বাচন করুন --</option><option value="নতুন (Fresher)">নতুন (Fresher)</option><option value="অভিজ্ঞ (Experienced)">অভিজ্ঞ (Experienced)</option></select>
+          <label for="presentAddress">বর্তমান ঠিকানা *</label>
+          <input type="text" id="presentAddress" placeholder="বর্তমান ঠিকানা লিখুন" required />
         </div>
-        <div class="form-group"><label for="experienceYears">অভিজ্ঞতা (বছর) *</label><input type="number" step="0.5" min="0" id="experienceYears" value="0" required /></div>
-        <div class="form-group"><label for="lastCompany">পূর্বের প্রতিষ্ঠান</label><input type="text" id="lastCompany" /></div>
-        <div class="form-group"><label for="machineSkills">মেশিন / দক্ষতা</label><input type="text" id="machineSkills" /></div>
-  <div class="form-group">
-    <label for="education">শিক্ষাগত যোগ্যতা *</label>
-    <select id="education" name="education" required>
-      <option value="">-- নির্বাচন করুন --</option>
-      <option value="অষ্টম শ্রেণি / জেএসসি">অষ্টম শ্রেণি / জেএসসি</option>
-      <option value="এসএসসি (SSC)">এসএসসি (SSC)</option>
-      <option value="এইচএসসি (HSC)">এইচএসসি (HSC)</option>
-      <option value="ডিপ্লোমা">ডিপ্লোমা</option>
-      <option value="স্নাতক বা তদূর্ধ্ব">স্নাতক বা তদূর্ধ্ব</option>
-    </select>
-  </div>
 
-        <h3 class="sub">৩. ডকুমেন্ট আপলোড</h3>
-        <div class="form-group"><label for="idCardFile">NID / জন্মনিবন্ধনের ছবি *</label><input type="file" id="idCardFile" accept="image/*,.pdf" required /></div>
-        <div class="form-group"><label for="photoFile">পাসপোর্ট সাইজ ছবি *</label><input type="file" id="photoFile" accept="image/*" required /></div>
-        <div class="form-group"><label for="audioFile">অডিও পরিচিতি (থাকলে)</label><input type="file" id="audioFile" accept="audio/*" /></div>
-        <div class="form-group"><label for="cvFile">সিভি / সনদ (থাকলে)</label><input type="file" id="cvFile" accept=".pdf,.doc,.docx,image/*" /></div>
-        <div class="form-group"><label for="notes">অতিরিক্ত তথ্য</label><textarea id="notes" rows="2"></textarea></div>
-        <div class="pay-box">
-          <h3>পেমেন্ট সম্পন্ন করুন</h3>
-          <div>নির্বাচিত পদের আবেদন ফি: <strong id="feeAmount">250</strong> টাকা</div>
-<div id="paymentInstruction" class="pay-inst">
-            <div id="instructionText">নিচের bKash এবং Nagad পার্সোনাল নম্বরে 250 টাকা 'Send Money' করে তথ্য দিন:</div>
-            <div class="copy-row">
-              <span id="merchantNumber">01834709425</span>
-              <button type="button" id="copyBtn" class="btn-copy">কপি</button>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="permanentAddress">স্থায়ী ঠিকানা *</label>
+          <input type="text" id="permanentAddress" placeholder="স্থায়ী ঠিকানা লিখুন" required />
+        </div>
 
-          <div class="form-group">
-            <label for="paymentMethod">পেমেন্ট মাধ্যম *</label>
+        <div class="form-group">
+          <label for="thanaUpazila">থানা / উপজেলা *</label>
+          <input type="text" id="thanaUpazila" placeholder="থানা বা উপজেলার নাম লিখুন" required />
+        </div>
+
+        <div class="fee-box">
+          <p><strong>নির্ধারিত আবেদন ফি:</strong> ৳<span id="feeAmount">250</span></p>
+
+          <div class="form-group" style="margin-top: 10px; margin-bottom: 0;">
+            <label for="paymentMethod">পেমেন্ট মাধ্যম নির্বাচন করুন *</label>
             <select id="paymentMethod" required>
               <option value="bKash">বিকাশ (bKash)</option>
-              <option value="Nagad">নগদ (Nagad)</option
+              <option value="Nagad">নগদ (Nagad)</option>
             </select>
           </div>
-<div class="form-group">
-            <label for="senderNumber">যে নম্বর থেকে টাকা পাঠিয়েছেন *</label>
-            <input type="tel" id="senderNumber" placeholder="01XXXXXXXXX" required />
-          </div>
 
-          <div class="form-group">
-            <label for="trxId">Transaction ID (TrxID) *</label>
-            <input type="text" id="trxId" placeholder="যেমন: 9H7G6F5D4S" required />
-          </div>
-
-          <div class="form-group">
-            <label for="paymentScreenshot">পেমেন্টের স্ক্রিনশট আপলোড করুন *</label>
-            <input type="file" id="paymentScreenshot" accept="image/*" required />
-          </div>
-<div class="pay-list">
-            <div style="font-size:12px;font-weight:bold;color:#92400e;margin-bottom:4px;">অফিশিয়াল পেমেন্ট নম্বর (Send Money)</div>
-            <div class="pay-row">
-              <span><strong>bKash:</strong> <span id="listBkash">01834709425</span></span>
-              <button type="button" class="btn-copy quick-copy" data-target="listBkash">কপি</button>
+          <div id="paymentInstruction" class="payment-box">
+            <p id="instructionText"></p>
+            <div class="number-row">
+              <strong id="merchantNumber">01834709425</strong>
+              <button type="button" id="copyBtn" class="btn-copy">কপি</button>
             </div>
-            <div class="pay-row">
-              <span><strong>Nagad:</strong> <span id="listNagad">01834709425</span></span>
-              <button type="button" class="btn-copy quick-copy" data-target="listNagad">কপি</button>
+            <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+              <label for="trxId">ট্রানজেকশন আইডি (TrxID) / প্রেরক নম্বর *</label>
+              <input type="text" id="trxId" placeholder="পেমেন্টের TrxID বা নম্বর লিখুন" required />
             </div>
           </div>
         </div>
 
         <button type="submit" class="btn-submit">আবেদন জমা দিন</button>
-        <p id="statusMessage" class="status-msg"></p>
+
+        <div id="successMsg" class="success-msg"></div>
       </form>
     </section>
 
-    <section>
-      <h2>জমাকৃত আবেদনসমূহ</h2>
-      <div id="applicationsList"></div>
-    </section>
+    <footer class="site-footer">
+      © অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড (Apex Fashion Wear Limited) — সর্বস্বত্ব সংরক্ষিত
+    </footer>
   </main>
-<script>
-    const paymentNumbers = { bKash: "01834709425", Nagad: "01834709425", };
+
+  <script>
+    const FIXED_FEE = 250;
+    const PAYMENT_NUMBER = "01834709425";
 
     const jobs = [
-      { title: "হেল্পার - সুইং", dept: "Sewing", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১০০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 250 },
-      { title: "সুইং অপারেটর", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "৫০ জন", location: "গাজীপুর / কালিয়াকৈর ", fee: 250 },
-      { title: "লাইন সুপারভাইজার", dept: "Sewing", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (৩-৫ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১২ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 250 },
-      { title: "কাটিং ও ফিনিশিং কর্মী", dept: "Cutting", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "৬০ জন", location: "গাজীপুর /কালিয়াকৈর ", fee: 250 },
-      { title: "কাটিং মাস্টার", dept: "Cutting", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (৩ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "৮ জন", location: "গাজীপুর", fee: 1500 },
-      { title: "কোয়ালিটি ইন্সপেক্টর (QC)", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১৮ জন", location: "গাজীপুর", fee: 250 },
-      { title: "মার্চেন্ডাইজার / অফিস স্টাফ", dept: "Office", expRequired: true, expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)", salary: "আলোচনা সাপেক্ষে", vacancies: "১০ জন", location: "গাজীপুর / কালিয়াকৈর", fee: 250 },
-      { title: "সিকিউরিটি গার্ড / ক্লিনার", dept: "Office", expRequired: false, expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য", salary: "মজুরি কাঠামো অনুযায়ী", vacancies: "১৫ জন", location: "সকল শাখা", fee: 250 }
+      {
+        title: "হেল্পার - সুইং",
+        dept: "SEWING",
+        vacancies: "১০০ জন",
+        fee: FIXED_FEE,
+        salary: "মজুরি কাঠামো অনুযায়ী",
+        location: "গাজীপুর / কালিয়াকৈর",
+        expRequired: false,
+        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
+        artType: "sewing"
+      },
+      {
+        title: "সুইং অপারেটর",
+        dept: "SEWING",
+        vacancies: "৫০ জন",
+        fee: FIXED_FEE,
+        salary: "আলোচনা সাপেক্ষে",
+        location: "গাজীপুর / কালিয়াকৈর",
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
+        artType: "sewing"
+      },
+      {
+        title: "লাইন সুপারভাইজার",
+        dept: "SEWING",
+        vacancies: "১২ জন",
+        fee: FIXED_FEE,
+        salary: "আলোচনা সাপেক্ষে",
+        location: "গাজীপুর / কালিয়াকৈর",
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (৩-৫ বছর)",
+        artType: "line"
+      },
+      {
+        title: "কাটিং ও ফিনিশিং হেল্পার",
+        dept: "CUTTING",
+        vacancies: "৪০ জন",
+        fee: FIXED_FEE,
+        salary: "মজুরি কাঠামো অনুযায়ী",
+        location: "গাজীপুর / কালিয়াকৈর",
+        expRequired: false,
+        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
+        artType: "cutting"
+      },
+      {
+        title: "মার্চেন্ডাইজার / অফিস স্টাফ",
+        dept: "OFFICE",
+        vacancies: "১০ জন",
+        fee: FIXED_FEE,
+        salary: "আলোচনা সাপেক্ষে",
+        location: "গাজীপুর / কালিয়াকৈর",
+        expRequired: true,
+        expText: "অভিজ্ঞতা আবশ্যক (১-২ বছর)",
+        artType: "office"
+      },
+      {
+        title: "সিকিউরিটি গার্ড / ক্লিনার",
+        dept: "OFFICE",
+        vacancies: "১৫ জন",
+        fee: FIXED_FEE,
+        salary: "মজুরি কাঠামো অনুযায়ী",
+        location: "সকল শাখা",
+        expRequired: false,
+        expText: "অভিজ্ঞতা ছাড়াও আবেদনযোগ্য",
+        artType: "security"
+      }
     ];
 
+    function getJobSvg(artType) {
+      if (artType === "cutting") {
+        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="80" fill="#fef3c7" />
+          <polygon points="18,58 48,22 82,22 52,58" fill="#d97706" />
+          <line x1="22" y1="64" x2="78" y2="64" stroke="#92400e" stroke-width="3" stroke-dasharray="5 4" />
+        </svg>`;
+      }
+      if (artType === "office") {
+        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="80" fill="#e0e7ff" />
+          <rect x="24" y="20" width="52" height="34" rx="4" fill="#1d4ed8" />
+          <rect x="30" y="26" width="40" height="22" rx="2" fill="#bfdbfe" />
+          <rect x="44" y="54" width="12" height="6" fill="#334155" />
+          <rect x="34" y="60" width="32" height="4" rx="2" fill="#334155" />
+        </svg>`;
+      }
+      if (artType === "security") {
+        return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="80" fill="#dcfce7" />
+          <path d="M50 16 L74 26 V44 C74 58 63 66 50 70 C37 66 26 58 26 44 V26 Z" fill="#15803d" />
+          <path d="M41 43 L47 49 L60 35" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="80" fill="#e0f2fe" />
+        <path d="M36 22 H64 L74 34 L65 41 L59 35 V62 H41 V35 L35 41 L26 34 Z" fill="#0284c7" />
+        <circle cx="50" cy="48" r="5" fill="#ffffff" />
+      </svg>`;
+    }
+
     const jobListEl = document.getElementById("jobList");
-    const positionSelectEl = document.getElementById("position");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const positionSelectEl = document.getElementById("positionSelect");
     const expStatusEl = document.getElementById("expStatus");
-    const expYearsEl = document.getElementById("experienceYears");
-    const expReqBoxEl = document.getElementById("expRequirementBox");
+    const expReqBoxEl = document.getElementById("expReqBox");
     const feeAmountEl = document.getElementById("feeAmount");
     const paymentMethodEl = document.getElementById("paymentMethod");
     const paymentInstructionEl = document.getElementById("paymentInstruction");
     const instructionTextEl = document.getElementById("instructionText");
     const merchantNumberEl = document.getElementById("merchantNumber");
     const copyBtnEl = document.getElementById("copyBtn");
-    const formEl = document.getElementById("applicationForm");
-    const statusEl = document.getElementById("statusMessage");
-    const applicationsListEl = document.getElementById("applicationsList");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-function syncNumberList() {
-      document.getElementById("listBkash").textContent = paymentNumbers.bKash;
-      document.getElementById("listNagad").textContent = paymentNumbers.Nagad;
-      document.getElementById("listRocket").textContent = paymentNumbers.Rocket;
-    }
+    const applicationFormEl = document.getElementById("applicationForm");
+    const successMsgEl = document.getElementById("successMsg");
 
-    jobs.forEach((job) => {
-      const opt = document.createElement("option");
-      opt.value = job.title;
-      opt.textContent = `${job.title} (${job.expRequired ? "অভিজ্ঞতা আবশ্যক" : "ফ্রেশার/অভিজ্ঞ"})`;
-      opt.setAttribute("data-fee", job.fee);
-      opt.setAttribute("data-exp-required", job.expRequired);
-      opt.setAttribute("data-exp-text", job.expText);
-      positionSelectEl.appendChild(opt);
-    });
-
-    function updateExpBox() {
-      const opt = positionSelectEl.options[positionSelectEl.selectedIndex];
-      if (!opt || !opt.value) { expReqBoxEl.style.display = "none"; return; }
-      const isReq = opt.getAttribute("data-exp-required") === "true";
-      const expText = opt.getAttribute("data-exp-text");
+    function updateExpBox(isReq) {
       expReqBoxEl.style.display = "block";
-      expReqBoxEl.className = isReq ? "exp-banner req" : "exp-banner opt";
-      expReqBoxEl.textContent = isReq ? `শর্ত: ${expText}` : `সুবিধা: ${expText}`;
+      if (isReq) {
+        expReqBoxEl.className = "exp-banner req";
+        expReqBoxEl.textContent = "শর্ত: এই পদের জন্য পূর্বের কাজের অভিজ্ঞতা থাকা জরুরি।";
+      } else {
+        expReqBoxEl.className = "exp-banner opt";
+        expReqBoxEl.textContent = "সুবিধা: এই পদে অভিজ্ঞতা ছাড়াও আবেদন করা যাবে।";
+      }
     }
-function updatePaymentBox() {
-      syncNumberList();
+
+    function updatePaymentBox() {
       const method = paymentMethodEl.value || "bKash";
-      const fee = feeAmountEl.textContent;
-      instructionTextEl.textContent = `নিচের ${method} পার্সোনাল নম্বরে ${fee} টাকা 'Send Money' করে তথ্য দিন:`;
-      merchantNumberEl.textContent = paymentNumbers[method];
+      const methodBangla = method === "Nagad" ? "নগদ" : "বিকাশ";
+      const fee = feeAmountEl.textContent || FIXED_FEE;
+      instructionTextEl.textContent = `নিচের ${methodBangla} (${method}) পার্সোনাল নম্বরে ৳${fee} টাকা 'Send Money' করে তথ্য দিন:`;
+      merchantNumberEl.textContent = PAYMENT_NUMBER;
       paymentInstructionEl.style.display = "block";
     }
-function renderJobs(dept = "ALL") {
+
+    function renderJobs(dept = "ALL") {
       jobListEl.innerHTML = "";
-      const list = dept === "ALL" ? jobs : jobs.filter((j) => j.dept === dept);
-      list.forEach((job) => {
+      const filteredJobs = dept === "ALL" ? jobs : jobs.filter((j) => j.dept === dept);
+
+      filteredJobs.forEach((job) => {
         const card = document.createElement("div");
         card.className = "job-card";
         card.innerHTML = `
-          <span class="tag ${job.expRequired ? "req" : "opt"}">${job.expText}</span>
-          <h3>${job.title}</h3>
-          <p><strong>পদ:</strong> ${job.vacancies} | <strong>ফি:</strong> ${job.fee} টাকা</p>
-          <p><strong>বেতন:</strong> ${job.salary}</p>
-          <p><strong>এলাকা:</strong> ${job.location}</p>
-  `;
-      jobListEl.appendChild(card);
+          <div class="job-card-top">
+            <div class="job-info">
+              <span class="tag ${job.expRequired ? "req" : "opt"}">${job.expText}</span>
+              <h3>${job.title}</h3>
+              <p><strong>পদ:</strong> ${job.vacancies} | <strong>ফি:</strong> ৳${job.fee}</p>
+              <p><strong>বেতন:</strong> ${job.salary}</p>
+              <p><strong>এলাকা:</strong> ${job.location}</p>
+            </div>
+            <div class="job-thumb">${getJobSvg(job.artType)}</div>
+          </div>
+          <button type="button" class="btn-select" onclick="selectJob('${job.title.replace(/'/g, "\\'")}', ${job.fee}, ${job.expRequired})">এই পদে আবেদন করুন</button>
+        `;
+        jobListEl.appendChild(card);
       });
     }
-filterButtons.forEach((btn) => {
+
+    window.selectJob = function (title, fee, expRequired) {
+      positionSelectEl.value = title;
+      feeAmountEl.textContent = fee || FIXED_FEE;
+
+      if (!expRequired && !expStatusEl.value) {
+        expStatusEl.value = "নতুন (Fresher)";
+      }
+
+      updateExpBox(Boolean(expRequired));
+      updatePaymentBox();
+
+      const applyEl = document.getElementById("applySection");
+      if (applyEl) {
+        applyEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    filterButtons.forEach((btn) => {
       btn.addEventListener("click", function () {
         filterButtons.forEach((b) => b.classList.remove("active"));
         this.classList.add("active");
@@ -293,165 +819,60 @@ filterButtons.forEach((btn) => {
       });
     });
 
-    window.selectJob = function (title, fee, expRequired) {
-      positionSelectEl.value = title;
-      feeAmountEl.textContent = fee;
-      if (!expRequired && !expStatusEl.value) expStatusEl.value = "নতুন (Fresher)";
-      updateExpBox();
-      updatePaymentBox();
-      document.getElementById("applySection").scrollIntoView({ behavior: "smooth" });
-  const applyEl = document.getElementById("applySection");
-if (applyEl) {
-  applyEl.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-  positionSelectEl.addEventListener("change", function () {
-      const opt = positionSelectEl.options[positionSelectEl.selectedIndex];
-      feeAmountEl.textContent = opt.getAttribute("data-fee") || 100;
-      updateExpBox();
+    positionSelectEl.addEventListener("change", function () {
+      const selectedJob = jobs.find((j) => j.title === this.value);
+      feeAmountEl.textContent = FIXED_FEE;
+      if (selectedJob) {
+        updateExpBox(selectedJob.expRequired);
+      } else {
+        expReqBoxEl.style.display = "none";
+      }
       updatePaymentBox();
     });
-      
+
     paymentMethodEl.addEventListener("change", updatePaymentBox);
 
-    function copyText(text, btn, label) {
-      const done = () => { btn.textContent = "কপি হয়েছে"; setTimeout(() => { btn.textContent = label; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text.trim()).then(done).catch(() => { fallbackCopy(text.trim()); done(); });
-      } else { fallbackCopy(text.trim()); done(); }
-    }
-    copyBtnEl.addEventListener("click", function () { copyText(merchantNumberEl.textContent, copyBtnEl, "কপি"); });
-    document.querySelectorAll(".quick-copy").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        copyText(document.getElementById(this.getAttribute("data-target")).textContent, this, "কপি");
-      });
-    });
-
     function fallbackCopy(text) {
-      const inp = document.createElement("input");
-      inp.value = text;
-      document.body.appendChild(inp);
-      inp.select();
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
       document.execCommand("copy");
-      document.body.removeChild(inp);
+      document.body.removeChild(tempInput);
     }
-function getApps() { return JSON.parse(localStorage.getItem("garmentsApps") || "[]"); }
 
-    function renderApps() {
-      const apps = getApps();
-      if (!apps.length) { applicationsListEl.innerHTML = "<p>এখনো কোনো আবেদন জমা পড়েনি।</p>"; return; }
-      applicationsListEl.innerHTML = apps.map((a, i) => `
-        <div class="app-item">
-          <strong>${i + 1}. ${a.fullName}</strong> — <em>${a.position}</em><br />
-          <span>${a.idType}: <strong>${a.idNumber}</strong> | ফোন: ${a.phone} | অভিভাবক: ${a.guardianPhone}</span><br />
-          <span>লিঙ্গ: ${a.gender} | শিক্ষা: ${a.education} | অভিজ্ঞতা: ${a.experienceYears} বছর (${a.expStatus})</span><br />
-          <span>ফাইল: NID (${a.idCardName || "নেই"}), ছবি (${a.photoName || "নেই"}), অডিও (${a.audioName || "নেই"}), সিভি (${a.cvName || "নেই"})</span><br />
-          <span>পেমেন্ট: ${a.paymentMethod} (${a.fee} টাকা) | প্রেরক: ${a.senderNumber} | TrxID: <strong>${a.trxId}</strong> | স্ক্রিনশট: <strong>${a.paymentScreenshotName || "নেই"}</strong></span><br />
-          <span>সময়: ${a.submittedAt}</span>
-        </div>
-      `).join("");
-    }
-formEl.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const selectedOpt = positionSelectEl.options[positionSelectEl.selectedIndex];
-      const isExpReq = selectedOpt.getAttribute("data-exp-required") === "true";
+    copyBtnEl.addEventListener("click", function () {
+      const textToCopy = merchantNumberEl.textContent.trim();
+      const onCopied = () => {
+        copyBtnEl.textContent = "কপি হয়েছে";
+        setTimeout(() => {
+          copyBtnEl.textContent = "কপি";
+        }, 1800);
+      };
 
-      const fullName = document.getElementById("fullName").value.trim();
-      const fatherMotherName = document.getElementById("fatherMotherName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const guardianPhone = document.getElementById("guardianPhone").value.trim();
-      const idType = document.getElementById("idType").value;
-      const idNumber = document.getElementById("idNumber").value.trim();
-      const gender = document.getElementById("gender").value;
-      const education = document.getElementById("education").value;
-      const presentAddress = document.getElementById("presentAddress").value.trim();
-      const permanentAddress = document.getElementById("permanentAddress").value.trim();
-      const position = positionSelectEl.value;
-      const expStatus = expStatusEl.value;
-      const experienceYears = parseFloat(expYearsEl.value);
-      const lastCompany = document.getElementById("lastCompany").value.trim();
-      const machineSkills = document.getElementById("machineSkills").value.trim();
-      const idCardName = document.getElementById("idCardFile").files[0]?.name || "";
-      const photoName = document.getElementById("photoFile").files[0]?.name || "";
-      const audioName = document.getElementById("audioFile").files[0]?.name || "";
-      const cvName = document.getElementById("cvFile").files[0]?.name || "";
-      const notes = document.getElementById("notes").value.trim();
-      const fee = feeAmountEl.textContent;
-      const paymentMethod = paymentMethodEl.value;
-      const senderNumber = document.getElementById("senderNumber").value.trim();
-      const trxId = document.getElementById("trxId").value.trim().toUpperCase();
-      const paymentScreenshotName = document.getElementById("paymentScreenshot").files[0]?.name || "";
-
-      if (!/^01[3-9]\d{8}$/.test(phone) || !/^01[3-9]\d{8}$/.test(senderNumber)) {
-        statusEl.style.color = "#b91c1c";
-        statusEl.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।";
-        return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onCopied).catch(() => {
+          fallbackCopy(textToCopy);
+          onCopied();
+        });
+      } else {
+        fallbackCopy(textToCopy);
+        onCopied();
       }
-if (idNumber.length < 6) {
-        statusEl.style.color = "#b91c1c";
-        statusEl.textContent = "সঠিক NID বা জন্মনিবন্ধন নম্বর লিখুন।";
-        return;
-      }
-      if (isExpReq && (isNaN(experienceYears) || experienceYears <= 0)) {
-        statusEl.style.color = "#b91c1c";
-        statusEl.textContent = "এই পদের জন্য অভিজ্ঞতার বছর ০-এর বেশি হতে হবে।";
-        return;
-      }
-      if (trxId.length < 6) {
-        statusEl.style.color = "#b91c1c";
-        statusEl.textContent = "সঠিক Transaction ID (TrxID) লিখুন।";
-        return;
-      }
-if (!paymentScreenshotName) {
-        statusEl.style.color = "#b91c1c";
-        statusEl.textContent = "অনুগ্রহ করে পেমেন্টের স্ক্রিনশট আপলোড করুন।";
-        return;
-      }
-
-      const apps = getApps();
-      apps.unshift({
-        fullName, fatherMotherName, phone, guardianPhone, idType, idNumber,
-        gender, education, presentAddress, permanentAddress, position, expStatus,
-        experienceYears, lastCompany, machineSkills, idCardName, photoName,
-        audioName, cvName, notes, fee, paymentMethod, senderNumber, trxId,
-        paymentScreenshotName, submittedAt: new Date().toLocaleString("bn-BD")
-      });
-localStorage.setItem("garmentsApps", JSON.stringify(apps));
-
-      statusEl.style.color = "#15803d";
-      statusEl.textContent = "আপনার আবেদন, TrxID ও পেমেন্ট স্ক্রিনশট সফলভাবে জমা হয়েছে!";
-      const waNumber = "88017XXXXXXXX";
-const waMessage =
-`নতুন গার্মেন্টস আবেদন:
-নাম: ${fullName}
-পিতা/মাতা: ${fatherMotherName}
-ফোন: ${phone}
-অভিভাবক: ${guardianPhone}
-আইডি (${idType}): ${idNumber}
-লিঙ্গ: ${gender} | শিক্ষা: ${education}
-বর্তমান ঠিকানা: ${presentAddress}
-স্থায়ী ঠিকানা: ${permanentAddress}
-পদ: ${position}
-অভিজ্ঞতা: ${experienceYears} বছর (${expStatus})
-পূর্বের প্রতিষ্ঠান: ${lastCompany || "নেই"}
-দক্ষতা: ${machineSkills || "নেই"}
-পেমেন্ট: ${paymentMethod} (${fee} টাকা)
-প্রেরক নম্বর: ${senderNumber}
-TrxID: ${trxId}
-ফাইলসমূহ: NID (${idCardName || "নেই"}), ছবি (${photoName || "নেই"}), অডিও (${audioName || "নেই"}), সিভি (${cvName || "নেই"}), স্ক্রিনশট (${paymentScreenshotName || "নেই"})
-
-*অনুগ্রহ করে পেমেন্টের স্ক্রিনশট ও ডকুমেন্টের ছবিগুলো এই চ্যাটে অ্যাটাচ করে পাঠান।*`;
-
-const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
-statusEl.innerHTML += `<br><a href="${waUrl}" target="_blank" style="display:inline-block;margin-top:8px;padding:8px 14px;background:#16a34a;color:#fff;text-decoration:none;border-radius:6px;">WhatsApp-এ তথ্য পাঠান</a>`;
-
-      formEl.reset();
-      expReqBoxEl.style.display = "none";
-      updatePaymentBox();
-      renderApps();
     });
-renderJobs();
+
+    applicationFormEl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("fullName").value.trim();
+      const posVal = positionSelectEl.value || "নির্বাচিত পদ";
+      successMsgEl.style.display = "block";
+      successMsgEl.textContent = `ধন্যবাদ ${nameVal}! অ্যাপেক্স ফ্যাশন ওয়্যার লিমিটেড-এ "${posVal}" পদের জন্য আপনার আবেদন তথ্য ও পেমেন্ট রেফারেন্স গ্রহণ করা হয়েছে।`;
+      successMsgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    renderJobs("ALL");
     updatePaymentBox();
-    renderApps();
   </script>
 </body>
-</html>
+            </html>
+  
